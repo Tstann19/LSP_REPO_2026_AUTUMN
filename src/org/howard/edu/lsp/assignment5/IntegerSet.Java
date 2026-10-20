@@ -113,6 +113,7 @@ public class IntegerSet {
     /**
      * Returns a new IntegerSet that is the intersection of the current set and the specified set.
      * 
+     * 
      * @param b
      * @return a new IntegerSet that is the intersection of the current set and the specified set
      */
@@ -125,6 +126,7 @@ public class IntegerSet {
 
     /**
      * Returns a new IntegerSet that is the difference of the current set and the specified set.
+     * The difference of two sets A and B is the set of elements that are in A but not in B.
      * 
      * @param b
      * @return a new IntegerSet that is the difference of the current set and the specified set
@@ -138,6 +140,7 @@ public class IntegerSet {
 
     /**
      * Returns a new IntegerSet that is the complement of the current set with respect to the specified set.
+     * Complement of A with respect to B is defined as the set of elements in B that are not in A.
      * 
      * @param b
      * @return a new IntegerSet that is the complement of the current set with respect to the specified set
@@ -167,6 +170,7 @@ public class IntegerSet {
 
     /**
      * Checks if the current IntegerSet is disjoint from the specified IntegerSet.
+     * Disjoint sets have no elements in common. Empty sets are considered disjoint from all sets.
      * 
      * @param b
      * @return true if the current IntegerSet is disjoint from the specified IntegerSet, false otherwise
@@ -177,10 +181,10 @@ public class IntegerSet {
         return resultSet.elements.stream().noneMatch(b.elements::contains);
     }
 
-    //returns a new set containing elements that occur in exactly one of the two sets. 
-    //All operations that return IntegerSet must return a new independent object and must not modify either input set.
     /**
      * Returns a new IntegerSet that is the symmetric difference of the current set and the specified set.
+     * The symmetric difference is the set of elements that are in either of the sets, but not in both.
+     * 
      * @param b
      * @return a new IntegerSet that is the symmetric difference of the current set and the specified set
      */
@@ -188,6 +192,11 @@ public class IntegerSet {
         IntegerSet resultSet = new IntegerSet();
         resultSet.elements.addAll(this.elements);
         resultSet.elements.removeAll(b.elements);
+
+        SortedSet<Integer> tempSet = new TreeSet<>(b.elements);
+        tempSet.removeAll(this.elements);
+        
+        resultSet.elements.addAll(tempSet);
         return resultSet;
     }
 
