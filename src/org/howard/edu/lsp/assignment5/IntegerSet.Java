@@ -96,8 +96,13 @@ public class IntegerSet {
         elements.remove(item);
     }
 
-    //elements in either set
-    //All operations that return IntegerSet must return a new independent object and must not modify either input set.
+
+    /**
+     * Returns a new IntegerSet that is the union of the current set and the specified set.
+     * 
+     * @param b
+     * @return a new IntegerSet that is the union of the current set and the specified set
+     */
     public IntegerSet union(IntegerSet b){
         IntegerSet resultSet = new IntegerSet();
         resultSet.elements.addAll(this.elements);
@@ -105,8 +110,12 @@ public class IntegerSet {
         return resultSet;
     }
 
-    //elements shared by both sets
-    //All operations that return IntegerSet must return a new independent object and must not modify either input set.
+    /**
+     * Returns a new IntegerSet that is the intersection of the current set and the specified set.
+     * 
+     * @param b
+     * @return a new IntegerSet that is the intersection of the current set and the specified set
+     */
     public IntegerSet intersect(IntegerSet b){
         IntegerSet resultSet = new IntegerSet();
         resultSet.elements.addAll(this.elements);
@@ -114,8 +123,12 @@ public class IntegerSet {
         return resultSet;
     }
 
-    //elements in the current set but not b
-    //All operations that return IntegerSet must return a new independent object and must not modify either input set.
+    /**
+     * Returns a new IntegerSet that is the difference of the current set and the specified set.
+     * 
+     * @param b
+     * @return a new IntegerSet that is the difference of the current set and the specified set
+     */
     public IntegerSet diff(IntegerSet b){
         IntegerSet resultSet = new IntegerSet();
         resultSet.elements.addAll(this.elements);
@@ -123,8 +136,12 @@ public class IntegerSet {
         return resultSet;
     }
 
-    //elements in b but not the current set (retain this assignment-specific definition)
-    //All operations that return IntegerSet must return a new independent object and must not modify either input set.
+    /**
+     * Returns a new IntegerSet that is the complement of the current set with respect to the specified set.
+     * 
+     * @param b
+     * @return a new IntegerSet that is the complement of the current set with respect to the specified set
+     */
     public IntegerSet complement(IntegerSet b){
         IntegerSet resultSet = new IntegerSet();
         resultSet.elements.addAll(b.elements);
@@ -132,7 +149,13 @@ public class IntegerSet {
         return resultSet;
     }
 
-    //true when every element of the current set is present in b; an empty set is a subset of every set
+    /**
+     * Checks if the current IntegerSet is a subset of the specified IntegerSet.
+     * Empty sets are considered subsets of all sets.
+     * 
+     * @param b
+     * @return true if the current IntegerSet is a subset of the specified IntegerSet, false otherwise
+     */
     public boolean isSubsetOf(IntegerSet b){
         IntegerSet resultSet = new IntegerSet();
         resultSet.elements.addAll(this.elements);
@@ -142,15 +165,30 @@ public class IntegerSet {
         return b.elements.containsAll(resultSet.elements);
     }
 
-    //true when the two sets share no elements; empty sets are disjoint from all sets
+    /**
+     * Checks if the current IntegerSet is disjoint from the specified IntegerSet.
+     * 
+     * @param b
+     * @return true if the current IntegerSet is disjoint from the specified IntegerSet, false otherwise
+     */
     public boolean isDisjoint(IntegerSet b){
-        return elements.retainAll(b.elements);
+        IntegerSet resultSet = new IntegerSet();
+        resultSet.elements.addAll(this.elements);
+        return resultSet.elements.stream().noneMatch(b.elements::contains);
     }
 
     //returns a new set containing elements that occur in exactly one of the two sets. 
     //All operations that return IntegerSet must return a new independent object and must not modify either input set.
+    /**
+     * Returns a new IntegerSet that is the symmetric difference of the current set and the specified set.
+     * @param b
+     * @return a new IntegerSet that is the symmetric difference of the current set and the specified set
+     */
     public IntegerSet symmetricDiff(IntegerSet b){
-
+        IntegerSet resultSet = new IntegerSet();
+        resultSet.elements.addAll(this.elements);
+        resultSet.elements.removeAll(b.elements);
+        return resultSet;
     }
 
     /**
