@@ -1,19 +1,15 @@
 package org.howard.edu.lsp.assignment5;
 
-import java.util.Set;
 import java.util.TreeSet;
+import java.util.SortedSet;
 
-/*
-•	Use standard Java coding practices and provide Javadoc for the class and every public method.
-•	No design rationale or separate implementation report is required
-
-	All operations that return IntegerSet must return a new independent object and must not modify either input set.
-
-*/ 
-
+/**
+ * This class represents a set of integers and provides various operations to manipulate and query the set.
+ * IntegerSet
+ */
 public class IntegerSet {
 
-    private Set<Integer> elements = new TreeSet<>();
+    private SortedSet<Integer> elements = new TreeSet<>();
 
     /**
      * Clears the IntegerSet, removing all elements.
@@ -51,19 +47,32 @@ public class IntegerSet {
         return elements.contains(value);
     }
 
+    /**
+     * Finds and returns the largest element in the IntegerSet.
+     * 
+     * @return the largest element in the IntegerSet
+     * @throws IllegalStateException if the set is empty
+     */
     //return the respective integer; throw IllegalStateException when the set is empty
     public int largest(){
         if (elements.isEmpty()) {
             throw new IllegalStateException("Set is empty");
         }
-        return elements.max();
+        // Return the last (largest) element in the TreeSet
+        return elements.last();
     }  
     
-    //return the respective integer; throw IllegalStateException when the set is empty
+    /**
+     * Finds and returns the smallest element in the IntegerSet.
+     * 
+     * @return the smallest element in the IntegerSet
+     * @throws IllegalStateException if the set is empty
+     */
     public int smallest(){
         if (elements.isEmpty()) {
             throw new IllegalStateException("Set is empty");
         }
+        // Return the first (smallest) element in the TreeSet
         return elements.first();
     }
 
@@ -88,32 +97,49 @@ public class IntegerSet {
     }
 
     //elements in either set
+    //All operations that return IntegerSet must return a new independent object and must not modify either input set.
     public IntegerSet union(IntegerSet b){
-        elements.addAll(b.elements);
-        return this;
+        IntegerSet resultSet = new IntegerSet();
+        resultSet.elements.addAll(this.elements);
+        resultSet.elements.addAll(b.elements);
+        return resultSet;
     }
 
     //elements shared by both sets
+    //All operations that return IntegerSet must return a new independent object and must not modify either input set.
     public IntegerSet intersect(IntegerSet b){
-        elements.retainAll(b.elements);
-        return this;
+        IntegerSet resultSet = new IntegerSet();
+        resultSet.elements.addAll(this.elements);
+        resultSet.elements.retainAll(b.elements);
+        return resultSet;
     }
 
     //elements in the current set but not b
+    //All operations that return IntegerSet must return a new independent object and must not modify either input set.
     public IntegerSet diff(IntegerSet b){
-        elements.removeAll(b.elements);
-        return this;
+        IntegerSet resultSet = new IntegerSet();
+        resultSet.elements.addAll(this.elements);
+        resultSet.elements.removeAll(b.elements);
+        return resultSet;
     }
 
     //elements in b but not the current set (retain this assignment-specific definition)
+    //All operations that return IntegerSet must return a new independent object and must not modify either input set.
     public IntegerSet complement(IntegerSet b){
-        elements.removeAll(b.elements);
-        return this;
+        IntegerSet resultSet = new IntegerSet();
+        resultSet.elements.addAll(b.elements);
+        resultSet.elements.removeAll(this.elements);
+        return resultSet;
     }
 
     //true when every element of the current set is present in b; an empty set is a subset of every set
     public boolean isSubsetOf(IntegerSet b){
-        return elements.containsAll(b.elements);
+        IntegerSet resultSet = new IntegerSet();
+        resultSet.elements.addAll(this.elements);
+        if (resultSet.elements.isEmpty()) {
+            return true; 
+        }
+        return b.elements.containsAll(resultSet.elements);
     }
 
     //true when the two sets share no elements; empty sets are disjoint from all sets
@@ -122,7 +148,7 @@ public class IntegerSet {
     }
 
     //returns a new set containing elements that occur in exactly one of the two sets. 
-    // The implementation approach is entirely your choice
+    //All operations that return IntegerSet must return a new independent object and must not modify either input set.
     public IntegerSet symmetricDiff(IntegerSet b){
 
     }
