@@ -1,29 +1,23 @@
 package org.howard.edu.lsp.midterm.crccards;
 
-/*Fields: isbn, title, author, available. New books start available.
-public Book(String isbn, String title, String author)
-public String getIsbn()
-public String getTitle()
-public String getAuthor()
-public boolean isAvailable()
-
-public void borrowBook()
-public void returnBook()
-public String toString()
-•	borrowBook() makes an available book unavailable; otherwise it throws IllegalStateException.
-•	returnBook() makes an unavailable book available; otherwise it throws IllegalStateException.
-•	Availability cannot be modified directly by other classes.
-•	toString() format: B101 Effective Java by Joshua Bloch [AVAILABLE]. Use [BORROWED] when unavailable.
+/**
+ * Represents a book in the library.
  */
-
-
 public class Book {
 
-    public String isbn;
-    public String title;
-    public String author;
-    public boolean available;
+    private String isbn;
+    private String title;
+    private String author;
+    private boolean available;
 
+    /**
+     * Constructs a new Book with the given ISBN, title, and author. 
+     * The book is initially available.
+     * 
+     * @param isbn
+     * @param title
+     * @param author
+     */
     public Book(String isbn, String title, String author) {
         this.isbn = isbn;
         this.title = title;
@@ -31,22 +25,42 @@ public class Book {
         this.available = true;
     }
 
+    /**
+     * Returns the ISBN of the book.
+     * @return
+     */
     public String getIsbn() {
         return isbn;
     }
 
+    /**
+     * Returns the title of the book.
+     * @return
+     */
     public String getTitle() {
         return title;
     }
 
+    /**
+     * Returns the author of the book.
+     * @return
+     */
     public String getAuthor() {
         return author;
     }
 
+    /**
+     * Returns true if the book is available, false otherwise.
+     * @return
+     */
     public boolean isAvailable() {
         return available;
     }
 
+    /**
+     * Marks the book as borrowed. 
+     * @Throws IllegalStateException if the book is already borrowed.
+     */
     public void borrowBook() {
         if (!available) {
             throw new IllegalStateException("Book is already borrowed.");
@@ -54,6 +68,10 @@ public class Book {
         available = false;
     }
 
+    /**
+     * Marks the book as returned.
+     * @Throws IllegalStateException if the book is already available.
+     */
     public void returnBook() {
         if (available) {
             throw new IllegalStateException("Book is already available.");
@@ -61,8 +79,13 @@ public class Book {
         available = true;
     }
 
+    /**
+     * Returns a string representation of the book in the format:
+     * "ISBN Title by Author [AVAILABLE]" or "[BORROWED]" if not available.
+     */
+    @Override 
     public String toString() {
-        return "B" + isbn + " " + title + " by " + author + " [" + (available ? "AVAILABLE" : "BORROWED") + "]";
+        return isbn + " " + title + " by " + author + " [" + (available ? "AVAILABLE" : "BORROWED") + "]";
     }
 
 }
