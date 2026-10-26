@@ -1,0 +1,3 @@
+### In 3–5 sentences, explain why Library collaborates with Book but not vice versa, and why Library enforces the three-book borrowing limit. Reference the CRC responsibilities.
+
+Library collaborates with Book because the library holds all the books as a collective. The Book class and methods are meant to store a specific book's information and availability. The Library class is only meant to maintain an array of books and provide the capabilities to find, borrow, and return those books. The Library class enforces the three-book borrowing limit to limit any customer/user from borrowing a large amount of books, so other users have the ability to read other books.
