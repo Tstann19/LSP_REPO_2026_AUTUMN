@@ -1,0 +1,5 @@
+The university now needs to support two storage options for registration records: a local file or a database, selected according to the deployment environment. It must also support sending confirmations by either email or text message.
+Explain how your proposed CRC-based design would accommodate these changes. Identify any changes you would make to your CRC cards and justify one important decision about which class should own a particular responsibility. Your explanation must be consistent with your Part 2 design.
+
+My design would handle both changes by adding new classes, so I don’t have to change CourseRegistration, Student, or Course CRC cards. 
+RegistrationRepository and Notifier CRC cards would each be a parent class, with one child class for each option: file or database for saving, and email or text for confirmations. Which would be responsible for those actions.x
