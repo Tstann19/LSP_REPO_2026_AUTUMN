@@ -1,12 +1,12 @@
 package org.howard.edu.lsp.assignment6;
- 
+
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
  
 /**
  * Assignment 6: JUnit 5 tests for IntegerSet.
  *
- * Complete every TODO. Do not remove, rename, or disable test methods.
+ * Complete every Todo. Do not remove, rename, or disable test methods.
  * Each test must contain meaningful assertions and run independently.
  */
 
@@ -21,9 +21,16 @@ public class IntegerSetTest {
      */
     @Test
     public void testClearClearsPopulatedSet() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set = new IntegerSet();  // Creates a new IntegerSet object that's populated with some integers
+        set.add(1);
+        set.add(2);
+        set.add(3);
+
+        set.clear();                        // Calls the clear() method to remove all elements from the set
+
+        assertTrue(set.isEmpty());          // Assert that the set is empty
+        assertEquals(0, set.length());      // Assert that the length of the set is zero
     }
  
     /**
@@ -32,9 +39,13 @@ public class IntegerSetTest {
      */
     @Test
     public void testClearClearsEmptySet() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+    
+        IntegerSet set = new IntegerSet();      // Creates a new IntegerSet object that's empty
+ 
+        set.clear();                            // Calls the clear() method to remove all elements from the set
+
+        assertTrue(set.isEmpty());              // Assert that the set is still empty
+        assertEquals(0, set.length());          // Assert that the length of the set is still zero
     }
  
     // ===== length() =====
@@ -45,9 +56,18 @@ public class IntegerSetTest {
      */
     @Test
     public void testLengthCountsUniqueElements() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set = new IntegerSet(); //Initialize a new IntegerSet object
+        set.add(1);
+        set.add(2);
+        set.add(2);
+        set.add(3);
+        set.add(3);
+        set.add(3);
+
+        int length = set.length();          // Call the length() method to get the number of distinct elements in the set
+        
+        assertEquals(3, length);            // Assert that the length is equal to 3, since there are 3 unique elements (1, 2, 3) in the set
     }
  
     /**
@@ -56,9 +76,12 @@ public class IntegerSetTest {
      */
     @Test
     public void testLengthEmptySetLength() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+    
+        IntegerSet set = new IntegerSet(); // Initialize a new IntegerSet object
+
+        int length = set.length();          // Call the length() method to get the number of distinct elements in the set
+
+        assertEquals(0, length);            // Assert that the length is equal to 0, since the set is empty
     }
  
     // ===== equals() =====
@@ -69,9 +92,18 @@ public class IntegerSetTest {
      */
     @Test
     public void testEqualsIgnoresInsertionOrder() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();     //Initialize set1
+        set1.add(1);
+        set1.add(2); 
+
+        IntegerSet set2 = new IntegerSet();     //Initialize set2
+        set2.add(2);
+        set2.add(1);
+
+        boolean areEqual = set1.equals(set2);   // Call the equals() method to check if set1 and set2 are equal
+  
+        assertTrue(areEqual);                   // Assert that set1 and set2 are equal
     }
  
     /**
@@ -80,9 +112,20 @@ public class IntegerSetTest {
      */
     @Test
     public void testEqualsDetectsDifferentContents() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();         // Initialize set1
+        set1.add(1);
+        set1.add(2);
+        set1.add(3);
+
+        IntegerSet set2 = new IntegerSet();         // Initialize set2 with different elements
+        set2.add(5);
+        set2.add(9);
+        set2.add(4);
+
+        boolean areEqual = set1.equals(set2);       // Call the equals() method to check if set1 and set2 are equal
+
+        assertFalse(areEqual);                      // Assert that set1 and set2 are not equal
     }
  
     /**
@@ -91,9 +134,13 @@ public class IntegerSetTest {
      */
     @Test
     public void testEqualsEmptySetsEqual() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();                         // Initialize set1
+        IntegerSet set2 = new IntegerSet();                         // Initialize set2
+
+        boolean areEqual = set1.equals(set2);                       // Call the equals() method to check if set1 and set2 are equal
+
+        assertTrue(areEqual);                                       // Assert that set1 and set2 are equal
     }
  
     /**
@@ -102,9 +149,21 @@ public class IntegerSetTest {
      */
     @Test
     public void testEqualsSameObjectAndDifferentSizes() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();                         // Initialize set1
+        set1.add(1);
+        set1.add(2);
+        set1.add(3);
+
+        IntegerSet set2 = new IntegerSet();                         // Initialize set2
+        set2.add(1);
+        set2.add(2);
+
+        boolean areEqualSelf = set1.equals(set1);                   // Call the equals() method to check if set1 equals itself
+        boolean areEqual = set1.equals(set2);                       // Call the equals() method to check if set1 and set2 are equal
+
+        assertTrue(areEqualSelf);                                   // Assert that set1 equals itself
+        assertFalse(areEqual);                                      // Assert that set1 and set2 are not equal
     }
  
     // ===== contains() =====
@@ -115,9 +174,17 @@ public class IntegerSetTest {
      */
     @Test
     public void testContainsPresentAndAbsent() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set = new IntegerSet();                             // Initialize a new IntegerSet set
+        set.add(1);
+        set.add(2);
+        set.add(3);
+
+        boolean containsPresent = set.contains(2);              // Check if the set contains the present element
+        boolean containsAbsent = set.contains(4);               // Check if the set contains the absent
+
+        assertTrue(containsPresent);                                   // Assert that the set contains the present element
+        assertFalse(containsAbsent);                                   // Assert that the set does not contain the absent element
     }
  
     /**
