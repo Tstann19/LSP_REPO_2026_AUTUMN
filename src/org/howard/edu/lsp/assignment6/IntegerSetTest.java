@@ -100,7 +100,10 @@ public class IntegerSetTest {
         set2.add(1);
 
         boolean areEqual = set1.equals(set2);   
-        assertTrue(areEqual); 
+        assertTrue(areEqual);
+
+        assertEquals(2, set1.length());
+        assertEquals(2, set2.length());  
     }                
  
     /**
@@ -121,7 +124,10 @@ public class IntegerSetTest {
         set2.add(4);
 
         boolean areEqual = set1.equals(set2); 
-        assertFalse(areEqual);                      
+        assertFalse(areEqual);
+
+        assertEquals(3, set1.length());
+        assertEquals(3, set2.length());
     }
  
     /**
@@ -252,10 +258,10 @@ public class IntegerSetTest {
     @Test
     public void testSmallestEmptySetThrowsException() {
 
-        IntegerSet set = new IntegerSet();          // Initialize a new IntegerSet object
+        IntegerSet set = new IntegerSet();          
 
         assertThrows(IllegalStateException.class, () -> {
-            set.smallest();                         // Call the smallest() method on an empty set
+            set.smallest();                         
         });
 
     }
@@ -742,6 +748,8 @@ public class IntegerSetTest {
         boolean isDisjoint = set1.isDisjoint(set2);             
 
         assertTrue(isDisjoint);                                
+        assertEquals(1, set1.length());
+        assertEquals(1, set2.length());
 
     }
  
@@ -761,6 +769,8 @@ public class IntegerSetTest {
         boolean isDisjoint = set1.isDisjoint(set2);             
 
         assertFalse(isDisjoint);                                
+        assertEquals(1, set1.length());
+        assertEquals(1, set2.length());
     }
  
     /**
@@ -785,6 +795,9 @@ public class IntegerSetTest {
         assertNotSame(set1, isDisjointWithSelf);
         assertNotSame(emptySet, isDisjointWithEmpty);
         assertNotSame(emptySet, isDisjointWithSelf);
+
+        assertEquals(1, set1.length());
+        assertEquals(0, emptySet.length());
     }
  
     // ===== symmetricDiff() =====
@@ -809,7 +822,10 @@ public class IntegerSetTest {
         assertTrue(result.contains(1));                   
         assertTrue(result.contains(3));                   
         assertFalse(result.contains(2));                  
-        assertEquals(2, result.length());                       
+        assertEquals(2, result.length());   
+        
+        assertEquals(2, set1.length());
+        assertEquals(2, set2.length());
     }
  
     /**
@@ -826,7 +842,9 @@ public class IntegerSetTest {
 
         IntegerSet result = set1.symmetricDiff(set2);           
 
-        assertTrue(result.isEmpty());                           
+        assertTrue(result.isEmpty()); 
+        assertEquals(1, set1.length());
+        assertEquals(1, set2.length());                          
     }
  
     /**
@@ -850,7 +868,10 @@ public class IntegerSetTest {
 
         assertTrue(result2.contains(1));                    
         assertTrue(result2.contains(2));                     
-        assertEquals(2, result2.length());                         
+        assertEquals(2, result2.length()); 
+        
+        assertEquals(1, set1.length());
+        assertEquals(1, set2.length());
     }
  
     /**
@@ -871,7 +892,10 @@ public class IntegerSetTest {
         assertTrue(set1.contains(1));                         
         assertTrue(set2.contains(2));                         
         assertFalse(set1.contains(3));                      
-        assertFalse(set2.contains(3));                         
+        assertFalse(set2.contains(3));
+        
+        assertEquals(1, set1.length());
+        assertEquals(1, set2.length());
     }
  
     // ===== isEmpty() =====
@@ -887,7 +911,9 @@ public class IntegerSetTest {
 
         boolean isEmptySet = set.isEmpty();
 
-        assertTrue(isEmptySet);             
+        assertTrue(isEmptySet); 
+        assertEquals(0, set.length());
+         
     }
  
     /**
@@ -903,6 +929,7 @@ public class IntegerSetTest {
         boolean isEmptySet = set.isEmpty(); 
 
         assertFalse(isEmptySet);          
+        assertEquals(1, set.length());
     }
  
     /**
@@ -918,7 +945,9 @@ public class IntegerSetTest {
      
         set.clear();                    
 
-        assertTrue(set.isEmpty());      
+        assertTrue(set.isEmpty());
+        assertEquals(2, set.length());
+     
     }
  
     // ===== toString() =====
@@ -937,7 +966,9 @@ public class IntegerSetTest {
 
         String result = set.toString();            
 
-        assertEquals("[1, 2, 3]", result);          
+        assertEquals("[1, 2, 3]", result); 
+        assertEquals(3, set.length());
+      
     }
  
     /**
@@ -951,7 +982,9 @@ public class IntegerSetTest {
 
         String result = set.toString();             
 
-        assertEquals("[]", result);                
+        assertEquals("[]", result);
+        assertEquals(0, set.length());
+              
     }
  
     /**
@@ -969,6 +1002,9 @@ public class IntegerSetTest {
 
         assertEquals("[1, 2, 3]", set.toString());  
         assertEquals(3, set.length()); 
+
+        assertEquals(2, set.length());
+
     }
  
 }
