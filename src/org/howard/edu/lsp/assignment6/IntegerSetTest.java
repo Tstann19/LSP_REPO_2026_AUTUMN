@@ -22,15 +22,15 @@ public class IntegerSetTest {
     @Test
     public void testClearClearsPopulatedSet() {
 
-        IntegerSet set = new IntegerSet();  // Creates a new IntegerSet object that's populated with some integers
+        IntegerSet set = new IntegerSet();  
         set.add(1);
         set.add(2);
         set.add(3);
 
-        set.clear();                        // Calls the clear() method to remove all elements from the set
+        set.clear();                        
 
-        assertTrue(set.isEmpty());          // Assert that the set is empty
-        assertEquals(0, set.length());      // Assert that the length of the set is zero
+        assertTrue(set.isEmpty());          
+        assertEquals(0, set.length());      
     }
  
     /**
@@ -40,12 +40,12 @@ public class IntegerSetTest {
     @Test
     public void testClearClearsEmptySet() {
     
-        IntegerSet set = new IntegerSet();      // Creates a new IntegerSet object that's empty
+        IntegerSet set = new IntegerSet();      
  
-        set.clear();                            // Calls the clear() method to remove all elements from the set
+        set.clear();                            
 
-        assertTrue(set.isEmpty());              // Assert that the set is still empty
-        assertEquals(0, set.length());          // Assert that the length of the set is still zero
+        assertTrue(set.isEmpty());              
+        assertEquals(0, set.length());          
     }
  
     // ===== length() =====
@@ -57,7 +57,7 @@ public class IntegerSetTest {
     @Test
     public void testLengthCountsUniqueElements() {
 
-        IntegerSet set = new IntegerSet(); //Initialize a new IntegerSet object
+        IntegerSet set = new IntegerSet(); 
         set.add(1);
         set.add(2);
         set.add(2);
@@ -65,9 +65,8 @@ public class IntegerSetTest {
         set.add(3);
         set.add(3);
 
-        int length = set.length();          // Call the length() method to get the number of distinct elements in the set
-        
-        assertEquals(3, length);            // Assert that the length is equal to 3, since there are 3 unique elements (1, 2, 3) in the set
+        int length = set.length();          
+        assertEquals(3, length);           
     }
  
     /**
@@ -77,11 +76,10 @@ public class IntegerSetTest {
     @Test
     public void testLengthEmptySetLength() {
     
-        IntegerSet set = new IntegerSet(); // Initialize a new IntegerSet object
-
-        int length = set.length();          // Call the length() method to get the number of distinct elements in the set
-
-        assertEquals(0, length);            // Assert that the length is equal to 0, since the set is empty
+        IntegerSet set = new IntegerSet(); 
+        
+        int length = set.length();          
+        assertEquals(0, length);            
     }
  
     // ===== equals() =====
@@ -93,18 +91,17 @@ public class IntegerSetTest {
     @Test
     public void testEqualsIgnoresInsertionOrder() {
 
-        IntegerSet set1 = new IntegerSet();     //Initialize set1
+        IntegerSet set1 = new IntegerSet();    
         set1.add(1);
         set1.add(2); 
 
-        IntegerSet set2 = new IntegerSet();     //Initialize set2
+        IntegerSet set2 = new IntegerSet();     
         set2.add(2);
         set2.add(1);
 
-        boolean areEqual = set1.equals(set2);   // Call the equals() method to check if set1 and set2 are equal
-  
-        assertTrue(areEqual);                   // Assert that set1 and set2 are equal
-    }
+        boolean areEqual = set1.equals(set2);   
+        assertTrue(areEqual); 
+    }                
  
     /**
      * Construct sets of equal length with different elements; assert inequality.
@@ -113,19 +110,18 @@ public class IntegerSetTest {
     @Test
     public void testEqualsDetectsDifferentContents() {
 
-        IntegerSet set1 = new IntegerSet();         // Initialize set1
+        IntegerSet set1 = new IntegerSet();         
         set1.add(1);
         set1.add(2);
         set1.add(3);
 
-        IntegerSet set2 = new IntegerSet();         // Initialize set2 with different elements
+        IntegerSet set2 = new IntegerSet();         
         set2.add(5);
         set2.add(9);
         set2.add(4);
 
-        boolean areEqual = set1.equals(set2);       // Call the equals() method to check if set1 and set2 are equal
-
-        assertFalse(areEqual);                      // Assert that set1 and set2 are not equal
+        boolean areEqual = set1.equals(set2); 
+        assertFalse(areEqual);                      
     }
  
     /**
@@ -135,12 +131,11 @@ public class IntegerSetTest {
     @Test
     public void testEqualsEmptySetsEqual() {
 
-        IntegerSet set1 = new IntegerSet();                         // Initialize set1
-        IntegerSet set2 = new IntegerSet();                         // Initialize set2
+        IntegerSet set1 = new IntegerSet();                         
+        IntegerSet set2 = new IntegerSet();                        
 
-        boolean areEqual = set1.equals(set2);                       // Call the equals() method to check if set1 and set2 are equal
-
-        assertTrue(areEqual);                                       // Assert that set1 and set2 are equal
+        boolean areEqual = set1.equals(set2);                       
+        assertTrue(areEqual);                                       
     }
  
     /**
@@ -150,20 +145,20 @@ public class IntegerSetTest {
     @Test
     public void testEqualsSameObjectAndDifferentSizes() {
 
-        IntegerSet set1 = new IntegerSet();                         // Initialize set1
+        IntegerSet set1 = new IntegerSet();                         
         set1.add(1);
         set1.add(2);
         set1.add(3);
 
-        IntegerSet set2 = new IntegerSet();                         // Initialize set2
+        IntegerSet set2 = new IntegerSet();                         
         set2.add(1);
         set2.add(2);
 
-        boolean areEqualSelf = set1.equals(set1);                   // Call the equals() method to check if set1 equals itself
-        boolean areEqual = set1.equals(set2);                       // Call the equals() method to check if set1 and set2 are equal
+        boolean areEqualSelf = set1.equals(set1);                   
+        boolean areEqual = set1.equals(set2);                       
 
-        assertTrue(areEqualSelf);                                   // Assert that set1 equals itself
-        assertFalse(areEqual);                                      // Assert that set1 and set2 are not equal
+        assertTrue(areEqualSelf);                                  
+        assertFalse(areEqual);                                      
     }
  
     // ===== contains() =====
@@ -175,16 +170,16 @@ public class IntegerSetTest {
     @Test
     public void testContainsPresentAndAbsent() {
 
-        IntegerSet set = new IntegerSet();                             // Initialize a new IntegerSet set
+        IntegerSet set = new IntegerSet();                             
         set.add(1);
         set.add(2);
         set.add(3);
 
-        boolean containsPresent = set.contains(2);              // Check if the set contains the present element
-        boolean containsAbsent = set.contains(4);               // Check if the set contains the absent
+        boolean containsPresent = set.contains(2);              
+        boolean containsAbsent = set.contains(4);               
 
-        assertTrue(containsPresent);                                   // Assert that the set contains the present element
-        assertFalse(containsAbsent);                                   // Assert that the set does not contain the absent element
+        assertTrue(containsPresent);                                   
+        assertFalse(containsAbsent);                                   
     }
  
     /**
@@ -194,11 +189,10 @@ public class IntegerSetTest {
     @Test
     public void testContainsEmptySetContainsNothing() {
 
-        IntegerSet set = new IntegerSet();                               // Initialize a new IntegerSet object
+        IntegerSet set = new IntegerSet();                               
   
-        boolean contains = set.contains(5);                       // Check if the empty set contains an arbitrary integer
-
-        assertFalse(contains);                                          // Assert that the empty set does not contain the arbitrary integer
+        boolean contains = set.contains(5);                       
+        assertFalse(contains);                                          
     }
  
     // ===== largest() =====
@@ -210,14 +204,13 @@ public class IntegerSetTest {
     @Test
     public void testLargestNegativeAndPositiveValues() {
 
-        IntegerSet set = new IntegerSet();          // Initialize a new IntegerSet set
+        IntegerSet set = new IntegerSet();         
         set.add(-10);
         set.add(0);
         set.add(15);
 
-        int largest = set.largest();                // Call the largest() method to get the maximum value in the set
-
-        assertEquals(15, largest);                  // Assert that the largest value is 15
+        int largest = set.largest();                
+        assertEquals(15, largest);                  
     }   
  
     /**
@@ -227,10 +220,10 @@ public class IntegerSetTest {
     @Test
     public void testLargestEmptySetThrowsException() {
    
-        IntegerSet set = new IntegerSet();          // Initialize a new IntegerSet object
+        IntegerSet set = new IntegerSet();          
 
         assertThrows(IllegalStateException.class, () -> {
-            set.largest();                // Call the largest() method on an empty set
+            set.largest();                
         });
     }
  
@@ -243,14 +236,13 @@ public class IntegerSetTest {
     @Test
     public void testSmallestNegativeAndPositiveValues() {
 
-        IntegerSet set = new IntegerSet();            // Initialize a new IntegerSet set
+        IntegerSet set = new IntegerSet();            
         set.add(-10);
         set.add(0);
         set.add(15);
 
-        int smallest = set.smallest();                // Call the smallest() method to get the minimum value in the set
-
-        assertEquals(-10, smallest);                  // Assert that the smallest value is -10
+        int smallest = set.smallest();                
+        assertEquals(-10, smallest);                  
     }
  
     /**
@@ -277,15 +269,14 @@ public class IntegerSetTest {
     @Test
     public void testAddIgnoresDuplicates() {
 
-        IntegerSet set = new IntegerSet();          // Initialize a new IntegerSet set
+        IntegerSet set = new IntegerSet();          
         set.add(5);
         set.add(5);
         set.add(5);
         set.add(5);
 
-        int length = set.length();                  // Call the length() method to get the number of distinct elements in the set
-
-        assertEquals(1, length);                    // Assert that the length is 1, since only one copy of the integer should exist
+        int length = set.length();                  
+        assertEquals(1, length);                    
     }
  
     /**
@@ -295,13 +286,16 @@ public class IntegerSetTest {
     @Test
     public void testAddHandlesIntegerBoundaries() {
 
-        IntegerSet set = new IntegerSet();          // Initialize a new IntegerSet object
+        IntegerSet set = new IntegerSet();          
 
-        set.add(Integer.MIN_VALUE);                 // Add Integer.MIN_VALUE to the set
-        set.add(Integer.MAX_VALUE);                 // Add Integer.MAX_VALUE to the set
-        set.add(0);                           // Add zero to the set
+        set.add(Integer.MIN_VALUE);                
+        set.add(Integer.MAX_VALUE);                 
+        set.add(0);                           
   
-        assertEquals(3, set.length());             // Assert that the length is 3
+        assertEquals(3, set.length());
+        assertTrue(set.contains(Integer.MIN_VALUE));
+        assertTrue(set.contains(Integer.MAX_VALUE));
+        assertTrue(set.contains(0));             
     }
  
     // ===== remove() =====
@@ -313,16 +307,17 @@ public class IntegerSetTest {
     @Test
     public void testRemoveRemovesExistingElement() {
   
-        IntegerSet set = new IntegerSet();               // Initialize a new IntegerSet set
+        IntegerSet set = new IntegerSet();               
         set.add(5);
         set.add(10);
         set.add(15);    
 
-        set.remove(10);                             // Remove the element 10 from the set
+        set.remove(10);                             
 
-        assertFalse(set.contains(10));             // Assert that the set no longer contains the removed element
-        assertTrue(set.contains(5));               // Assert that the set still contains the other elements
-        assertTrue(set.contains(15));              // Assert that the set still contains the other elements
+        assertFalse(set.contains(10));             
+        assertTrue(set.contains(5));               
+        assertTrue(set.contains(15));              
+        assertEquals(2, set.length());
     }
  
     /**
@@ -332,16 +327,17 @@ public class IntegerSetTest {
     @Test
     public void testRemoveIgnoresAbsentElement() {
 
-        IntegerSet set = new IntegerSet();          // Initialize a new IntegerSet set
+        IntegerSet set = new IntegerSet();          
         set.add(5);
         set.add(10);
         set.add(15);
 
-        set.remove(20);                             // Remove an absent element from the set
+        set.remove(20);                             
 
-        assertTrue(set.contains(5));               // Assert that the set still contains the other elements
+        assertTrue(set.contains(5));               
         assertTrue(set.contains(10));              
-        assertTrue(set.contains(15));              
+        assertTrue(set.contains(15)); 
+        assertEquals(3, set.length());             
     }
  
     // ===== union() =====
@@ -363,13 +359,12 @@ public class IntegerSetTest {
         set2.add(15);
         set2.add(20);
 
-        IntegerSet result = set1.union(set2);             // Call the union() method to get the union of set1 and set2
-
-        assertTrue(result.contains(5));            // Assert that the result contains all distinct elements from both sets
+        IntegerSet result = set1.union(set2);             
+        assertTrue(result.contains(5));            
         assertTrue(result.contains(10));
         assertTrue(result.contains(15));
         assertTrue(result.contains(20));
-        assertEquals(4, result.length());          // Assert that the length of the result is 4
+        assertEquals(4, result.length());          
     }
  
     /**
@@ -384,14 +379,14 @@ public class IntegerSetTest {
 
         IntegerSet set2 = new IntegerSet(); 
 
-        IntegerSet result1 = set1.union(set2);       // Union with an empty set
-        IntegerSet result2 = set1.union(set1);       // Union with the same object
+        IntegerSet result1 = set1.union(set2);       
+        IntegerSet result2 = set1.union(set1);       
 
-        assertTrue(result1.contains(1));      // Assert that the result of union with an empty set contains the original element
-        assertEquals(1, result1.length());          // Assert that the length of the result is 1
+        assertTrue(result1.contains(1));      
+        assertEquals(1, result1.length());          
 
-        assertTrue(result2.contains(1));      // Assert that the result of union with the same object contains the original element
-        assertEquals(1, result2.length());          // Assert that the length of the result is 1
+        assertTrue(result2.contains(1));      
+        assertEquals(1, result2.length());          
     }
  
     /**
@@ -406,13 +401,13 @@ public class IntegerSetTest {
         IntegerSet set2 = new IntegerSet();
         set2.add(2);
 
-        IntegerSet result = set1.union(set2); // Perform union operation
-        result.add(3); // Modify the result set
+        IntegerSet result = set1.union(set2); 
+        result.add(3); 
 
-        assertTrue(set1.contains(1)); // Assert that set1 is still unchanged
-        assertTrue(set2.contains(2)); // Assert that set2 is still unchanged
-        assertFalse(set1.contains(3)); // Assert that set1 does not contain the added element
-        assertFalse(set2.contains(3)); // Assert that set2 does not contain the added element
+        assertTrue(set1.contains(1)); 
+        assertTrue(set2.contains(2)); 
+        assertFalse(set1.contains(3)); 
+        assertFalse(set2.contains(3)); 
     }
  
     // ===== intersect() =====
@@ -432,12 +427,12 @@ public class IntegerSetTest {
         set2.add(2);
         set2.add(3);
 
-        IntegerSet result = set1.intersect(set2);           // Perform intersection operation
+        IntegerSet result = set1.intersect(set2);          
 
-        assertTrue(result.contains(2));              // Assert that the result contains the shared element
-        assertFalse(result.contains(1));             // Assert that the result does not contain non-shared elements
-        assertFalse(result.contains(3));             // Assert that the result does not contain non-shared elements
-        assertEquals(1, result.length());                   // Assert that the length of the result is 1
+        assertTrue(result.contains(2));              
+        assertFalse(result.contains(1));             
+        assertFalse(result.contains(3));            
+        assertEquals(1, result.length());                   
     }
  
     /**
@@ -453,12 +448,12 @@ public class IntegerSetTest {
         IntegerSet set2 = new IntegerSet();
         set2.add(2);
   
-        IntegerSet disjointResult = set1.intersect(set2);       // Perform intersection on disjoint sets
-        IntegerSet selfResult = set1.intersect(set1);           // Perform intersection on the same
+        IntegerSet disjointResult = set1.intersect(set2);       
+        IntegerSet selfResult = set1.intersect(set1);           
 
-        assertTrue(disjointResult.isEmpty());                   // Assert that the intersection is empty
-        assertEquals(1, selfResult.length());                   // Assert that the intersection is unchanged and has length 1
-        assertTrue(selfResult.contains(1));               // Assert that the intersection contains the original element
+        assertTrue(disjointResult.isEmpty());                   
+        assertEquals(1, selfResult.length());                   
+        assertTrue(selfResult.contains(1));               
     }
  
     /**
@@ -474,13 +469,13 @@ public class IntegerSetTest {
         IntegerSet set2 = new IntegerSet();
         set2.add(1);
 
-        IntegerSet result = set1.intersect(set2);                     // Perform intersection operation
-        result.add(2);                                          // Modify the result set
+        IntegerSet result = set1.intersect(set2);                     
+        result.add(2);                                          
 
-        assertTrue(set1.contains(1));                          // Assert that set1 is still unchanged
-        assertTrue(set2.contains(1));                          // Assert that set2 is still unchanged
-        assertFalse(set1.contains(2));                         // Assert that set1 does not contain the added element
-        assertFalse(set2.contains(2));                         // Assert that set2 does not contain the added element
+        assertTrue(set1.contains(1));                          
+        assertTrue(set2.contains(1));                          
+        assertFalse(set1.contains(2));                         
+        assertFalse(set2.contains(2));                         
     }
  
     // ===== diff() =====
@@ -502,9 +497,9 @@ public class IntegerSetTest {
         IntegerSet resultAminusB = setA.diff(setB);
         IntegerSet resultBminusA = setB.diff(setA);
 
-        assertTrue(resultAminusB.contains(1)); // A - B should contain 1
-        assertFalse(resultAminusB.contains(2)); // A - B should not contain 2
-        assertTrue(resultBminusA.isEmpty()); // B - A should be empty
+        assertTrue(resultAminusB.contains(1)); 
+        assertFalse(resultAminusB.contains(2)); 
+        assertTrue(resultBminusA.isEmpty()); 
     }
  
     /**
@@ -516,14 +511,14 @@ public class IntegerSetTest {
 
         IntegerSet set1 = new IntegerSet();
         set1.add(1);
-        IntegerSet set2 = new IntegerSet();                     // Empty set    
+        IntegerSet set2 = new IntegerSet();                     
 
-        IntegerSet result1 = set1.diff(set2);                   // Difference with an empty set
-        IntegerSet result2 = set1.diff(set1);                   // Difference with itself
+        IntegerSet result1 = set1.diff(set2);                   
+        IntegerSet result2 = set1.diff(set1);                   
 
-        assertTrue(result1.contains(1));                 // Assert that the result of diff contains the original element
-        assertEquals(1, result1.length());                      // Assert that the length of the result is 1
-        assertTrue(result2.isEmpty());                          // Assert that the result of difference with itself is empty
+        assertTrue(result1.contains(1));                 
+        assertEquals(1, result1.length());                      
+        assertTrue(result2.isEmpty());                          
     }
  
     /**
@@ -540,13 +535,13 @@ public class IntegerSetTest {
         set2.add(2);
 
         IntegerSet result = set1.diff(set2);
-        result.add(3);                           // Modify the result set
+        result.add(3);                           
 
-        assertTrue(set1.contains(1));           // Assert that set1 is still unchanged
-        assertTrue(set1.contains(2));           // Assert that set1 is still unchanged
-        assertTrue(set2.contains(2));           // Assert that set2 is still unchanged
-        assertFalse(set1.contains(3));          // Assert that set1 does not contain the added element
-        assertFalse(set2.contains(3));          // Assert that set2 does not contain the added element
+        assertTrue(set1.contains(1));           
+        assertTrue(set1.contains(2));           
+        assertTrue(set2.contains(2));           
+        assertFalse(set1.contains(3));          
+        assertFalse(set2.contains(3));          
 
     }
  
@@ -566,11 +561,11 @@ public class IntegerSetTest {
         setB.add(2);
         setB.add(3);
 
-        IntegerSet result = setA.complement(setB);           // Call the complement() method to get the elements in B but not in A
+        IntegerSet result = setA.complement(setB);           
 
-        assertTrue(result.contains(2));               // Assert that the result contains 2
-        assertTrue(result.contains(3));               // Assert that the result contains 3
-        assertFalse(result.contains(1));              // Assert that the result does not contain 1
+        assertTrue(result.contains(2));               
+        assertTrue(result.contains(3));               
+        assertFalse(result.contains(1));              
     }
  
     /**
@@ -580,14 +575,14 @@ public class IntegerSetTest {
     @Test
     public void testComplementEmptyOperands() {
 
-        IntegerSet set1 = new IntegerSet();                 // Empty receiver
-        IntegerSet set2 = new IntegerSet();                 // Empty argument
+        IntegerSet set1 = new IntegerSet();                 
+        IntegerSet set2 = new IntegerSet();                 
   
-        IntegerSet result1 = set1.complement(set2);         // Complement with empty receiver
-        IntegerSet result2 = set2.complement(set1);         // Complement with empty argument
+        IntegerSet result1 = set1.complement(set2);         
+        IntegerSet result2 = set2.complement(set1);        
 
-        assertTrue(result1.isEmpty());                      // Assert that the result is empty
-        assertTrue(result2.isEmpty());                      // Assert that the result is empty
+        assertTrue(result1.isEmpty());                      
+        assertTrue(result2.isEmpty());                      
     }
  
     /**
@@ -604,12 +599,12 @@ public class IntegerSetTest {
         set2.add(1);
 
         IntegerSet result = set1.complement(set2);
-        result.add(2);                                      // Modify the result set
+        result.add(2);                                      
 
-        assertTrue(set1.contains(1));                      // Assert that set1 is still unchanged
-        assertTrue(set2.contains(1));                      // Assert that set2 is still unchanged
-        assertFalse(set1.contains(2));                     // Assert that set1 does not contain the added element
-        assertFalse(set2.contains(2));                     // Assert that set2 does not contain the added element   
+        assertTrue(set1.contains(1));                      
+        assertTrue(set2.contains(1));                      
+        assertFalse(set1.contains(2));                    
+        assertFalse(set2.contains(2));                     
     }
  
     // ===== isSubsetOf() =====
@@ -630,9 +625,9 @@ public class IntegerSetTest {
         set2.add(2);
         set2.add(3);
 
-        boolean isSubset = set1.isSubsetOf(set2);           // Check if set1 is a subset of set2
+        boolean isSubset = set1.isSubsetOf(set2);           
 
-        assertTrue(isSubset);                               // Assert that the result is true
+        assertTrue(isSubset);                               
     }
  
     /**
@@ -650,9 +645,9 @@ public class IntegerSetTest {
         set2.add(1);
         set2.add(3);
 
-        boolean isSubset = set1.isSubsetOf(set2);       // Check if set1 is a subset of set2
+        boolean isSubset = set1.isSubsetOf(set2);       
   
-        assertFalse(isSubset);                          // Assert that the result is false
+        assertFalse(isSubset);                          
     }
  
     /**
@@ -671,10 +666,11 @@ public class IntegerSetTest {
         set2.add(2);
 
         boolean isSubset = set1.isSubsetOf(set2); 
-        boolean areEqual = set1.equals(set2);              // Check if set1 is a subset of set2
+        boolean areEqual = set1.equals(set2);              
 
-        assertTrue(areEqual);                               // Assert that set1 and set2 are equal
-        assertTrue(isSubset);                                   // Assert that the result is true
+        assertTrue(areEqual);                               
+        assertTrue(isSubset);
+        
     }
  
     /**
@@ -684,17 +680,17 @@ public class IntegerSetTest {
     @Test
     public void testIsSubsetOfEmptyCases() {
 
-        IntegerSet emptySet = new IntegerSet();                     // Create an empty set
+        IntegerSet emptySet = new IntegerSet();                     
 
-        IntegerSet nonEmptySet = new IntegerSet();                  // Create a non-empty set
+        IntegerSet nonEmptySet = new IntegerSet();                  
         nonEmptySet.add(1); 
         nonEmptySet.add(2);  
   
         boolean isEmptySubsetOfNonEmpty = emptySet.isSubsetOf(nonEmptySet); 
         boolean isNonEmptySubsetOfEmpty = nonEmptySet.isSubsetOf(emptySet); 
 
-        assertTrue(isEmptySubsetOfNonEmpty);                        // Assert that the empty set is a subset of the non-empty set
-        assertFalse(isNonEmptySubsetOfEmpty);                       // Assert that the non-empty set is not a subset of the empty set
+        assertTrue(isEmptySubsetOfNonEmpty);                        
+        assertFalse(isNonEmptySubsetOfEmpty);                      
     }
  
     // ===== isDisjoint() =====
@@ -712,9 +708,9 @@ public class IntegerSetTest {
         IntegerSet set2 = new IntegerSet();
         set2.add(2);
 
-        boolean isDisjoint = set1.isDisjoint(set2);             // Check if set1 and set2 are disjoint
+        boolean isDisjoint = set1.isDisjoint(set2);             
 
-        assertTrue(isDisjoint);                                 // Assert that the result is true
+        assertTrue(isDisjoint);                                
 
     }
  
@@ -731,9 +727,9 @@ public class IntegerSetTest {
         IntegerSet set2 = new IntegerSet();
         set2.add(1);
 
-        boolean isDisjoint = set1.isDisjoint(set2);             // Check if set1 and set2 are disjoint
+        boolean isDisjoint = set1.isDisjoint(set2);             
 
-        assertFalse(isDisjoint);                                // Assert that the result is false
+        assertFalse(isDisjoint);                                
     }
  
     /**
@@ -748,11 +744,11 @@ public class IntegerSetTest {
 
         IntegerSet emptySet = new IntegerSet();                         
 
-        boolean isDisjointWithEmpty = set1.isDisjoint(emptySet);        // Check if set1 and emptySet are disjoint
-        boolean isDisjointWithSelf = set1.isDisjoint(set1);             // Check if set1 is disjoint with itself
+        boolean isDisjointWithEmpty = set1.isDisjoint(emptySet);        
+        boolean isDisjointWithSelf = set1.isDisjoint(set1);             
 
-        assertTrue(isDisjointWithEmpty);                               // Assert that the result is true
-        assertFalse(isDisjointWithSelf);                               // Assert that the result is false
+        assertTrue(isDisjointWithEmpty);                               
+        assertFalse(isDisjointWithSelf);                               
     }
  
     // ===== symmetricDiff() =====
@@ -772,12 +768,12 @@ public class IntegerSetTest {
         set2.add(2);
         set2.add(3);
 
-        IntegerSet result = set1.symmetricDiff(set2);           // Perform symmetric difference operation
+        IntegerSet result = set1.symmetricDiff(set2);          
 
-        assertTrue(result.contains(1));                   // Assert that the result contains 1
-        assertTrue(result.contains(3));                   // Assert that the result contains 3
-        assertFalse(result.contains(2));                  // Assert that the result does not contain 2
-        assertEquals(2, result.length());                       // Assert that the length of the result is 2
+        assertTrue(result.contains(1));                   
+        assertTrue(result.contains(3));                   
+        assertFalse(result.contains(2));                  
+        assertEquals(2, result.length());                       
     }
  
     /**
@@ -792,9 +788,9 @@ public class IntegerSetTest {
         IntegerSet set2 = new IntegerSet();
         set2.add(1);
 
-        IntegerSet result = set1.symmetricDiff(set2);           // Perform symmetric difference operation
+        IntegerSet result = set1.symmetricDiff(set2);           
 
-        assertTrue(result.isEmpty());                           // Assert that the result is empty
+        assertTrue(result.isEmpty());                           
     }
  
     /**
@@ -810,15 +806,15 @@ public class IntegerSetTest {
         IntegerSet set2 = new IntegerSet();
         set2.add(2);    
     
-        IntegerSet result1 = set1.symmetricDiff(new IntegerSet());  // Symmetric difference with an empty set
-        IntegerSet result2 = set1.symmetricDiff(set2);              // Symmetric difference with a disjoint set
+        IntegerSet result1 = set1.symmetricDiff(new IntegerSet());  
+        IntegerSet result2 = set1.symmetricDiff(set2);             
 
-        assertTrue(result1.contains(1));                     // Assert that the result contains the original element
-        assertEquals(1, result1.length());                          // Assert that the length of the result is 1
+        assertTrue(result1.contains(1));                     
+        assertEquals(1, result1.length());                          
 
-        assertTrue(result2.contains(1));                     // Assert that the result contains the original element
-        assertTrue(result2.contains(2));                     // Assert that the result contains the other element
-        assertEquals(2, result2.length());                          // Assert that the length of the result is 2
+        assertTrue(result2.contains(1));                    
+        assertTrue(result2.contains(2));                     
+        assertEquals(2, result2.length());                         
     }
  
     /**
@@ -833,13 +829,13 @@ public class IntegerSetTest {
         IntegerSet set2 = new IntegerSet();
         set2.add(2);
 
-        IntegerSet result = set1.symmetricDiff(set2);                 // Perform symmetric difference operation
-        result.add(3);                                          // Modify the result set
+        IntegerSet result = set1.symmetricDiff(set2);                 
+        result.add(3);                                          
 
-        assertTrue(set1.contains(1));                          // Assert that set1 is still unchanged
-        assertTrue(set2.contains(2));                          // Assert that set2 is still unchanged
-        assertFalse(set1.contains(3));                         // Assert that set1 does not contain the added element
-        assertFalse(set2.contains(3));                         // Assert that set2 does not contain the added element
+        assertTrue(set1.contains(1));                         
+        assertTrue(set2.contains(2));                         
+        assertFalse(set1.contains(3));                      
+        assertFalse(set2.contains(3));                         
     }
  
     // ===== isEmpty() =====
@@ -855,7 +851,7 @@ public class IntegerSetTest {
 
         boolean isEmptySet = set.isEmpty();
 
-        assertTrue(isEmptySet);             // Assert that the newly constructed set is empty
+        assertTrue(isEmptySet);             
     }
  
     /**
@@ -870,7 +866,7 @@ public class IntegerSetTest {
 
         boolean isEmptySet = set.isEmpty(); 
 
-        assertFalse(isEmptySet);            // Assert that the set with an element is not empty
+        assertFalse(isEmptySet);          
     }
  
     /**
@@ -884,9 +880,9 @@ public class IntegerSetTest {
         set.add(1);
         set.add(3);
      
-        set.clear();                    // Clear the set to remove all elements
+        set.clear();                    
 
-        assertTrue(set.isEmpty());      // Assert that the cleared set is empty
+        assertTrue(set.isEmpty());      
     }
  
     // ===== toString() =====
@@ -903,9 +899,9 @@ public class IntegerSetTest {
         set.add(1);
         set.add(2);
 
-        String result = set.toString();             // Call the toString() method to get the string representation of the set
+        String result = set.toString();            
 
-        assertEquals("[1, 2, 3]", result);          // Assert that the string representation of the set is in ascending order
+        assertEquals("[1, 2, 3]", result);          
     }
  
     /**
@@ -917,9 +913,9 @@ public class IntegerSetTest {
 
         IntegerSet set = new IntegerSet(); 
 
-        String result = set.toString();             // Call the toString() method to get the string representation of the empty set
+        String result = set.toString();             
 
-        assertEquals("[]", result);                 // Assert that the string representation of the empty set is "[]"
+        assertEquals("[]", result);                
     }
  
     /**
@@ -928,15 +924,15 @@ public class IntegerSetTest {
      */
     @Test
     public void testToStringExactSpacingAndDuplicates() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        IntegerSet set = new IntegerSet();
-        set.add(0); 
-        // TODO: Act - invoke the operation being tested.
-        boolean containsZero = set.contains(0); // Check if the set contains 0
-        String result = set.toString(); // Get the string representation of the set
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
-        
-        
+       IntegerSet set = new IntegerSet();
+        set.add(3);
+        set.add(1);
+        set.add(3);   
+        set.add(2);
+        set.add(1);   
+
+        assertEquals("[1, 2, 3]", set.toString());  
+        assertEquals(3, set.length()); 
     }
  
 }
