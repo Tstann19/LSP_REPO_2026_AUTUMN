@@ -386,7 +386,12 @@ public class IntegerSetTest {
         assertEquals(1, result1.length());          
 
         assertTrue(result2.contains(1));      
-        assertEquals(1, result2.length());          
+        assertEquals(1, result2.length());
+
+        assertNotSame(set1, result1);
+        assertNotSame(set1, result2);
+        assertNotSame(set2, result1);
+        assertNotSame(set2, result2);
     }
  
     /**
@@ -407,7 +412,11 @@ public class IntegerSetTest {
         assertTrue(set1.contains(1)); 
         assertTrue(set2.contains(2)); 
         assertFalse(set1.contains(3)); 
-        assertFalse(set2.contains(3)); 
+        assertFalse(set2.contains(3));
+        
+        assertEquals(1, set1.length());
+        assertEquals(1, set2.length());
+        assertEquals(3, result.length()); 
     }
  
     // ===== intersect() =====
@@ -431,8 +440,11 @@ public class IntegerSetTest {
 
         assertTrue(result.contains(2));              
         assertFalse(result.contains(1));             
-        assertFalse(result.contains(3));            
-        assertEquals(1, result.length());                   
+        assertFalse(result.contains(3));
+
+        assertEquals(1, result.length());
+        assertEquals(2, set1.length());
+        assertEquals(2, set2.length());                   
     }
  
     /**
@@ -453,7 +465,12 @@ public class IntegerSetTest {
 
         assertTrue(disjointResult.isEmpty());                   
         assertEquals(1, selfResult.length());                   
-        assertTrue(selfResult.contains(1));               
+        assertTrue(selfResult.contains(1));  
+        
+        assertNotSame(set1, disjointResult);
+        assertNotSame(set1, selfResult);
+        assertNotSame(set2, disjointResult);
+        assertNotSame(set2, selfResult);
     }
  
     /**
@@ -500,6 +517,9 @@ public class IntegerSetTest {
         assertTrue(resultAminusB.contains(1)); 
         assertFalse(resultAminusB.contains(2)); 
         assertTrue(resultBminusA.isEmpty()); 
+
+        assertEquals(1, resultAminusB.length());
+        assertEquals(2, setA.length());
     }
  
     /**
@@ -518,7 +538,12 @@ public class IntegerSetTest {
 
         assertTrue(result1.contains(1));                 
         assertEquals(1, result1.length());                      
-        assertTrue(result2.isEmpty());                          
+        assertTrue(result2.isEmpty());  
+        
+        assertNotSame(set1, result1);
+        assertNotSame(set1, result2);
+        assertNotSame(set2, result1);
+        assertNotSame(set2, result2);
     }
  
     /**
@@ -564,8 +589,14 @@ public class IntegerSetTest {
         IntegerSet result = setA.complement(setB);           
 
         assertTrue(result.contains(2));               
-        assertTrue(result.contains(3));               
-        assertFalse(result.contains(1));              
+        assertTrue(result.contains(3)); 
+
+        assertFalse(result.contains(1));
+        assertFalse(setA.contains(2));
+        assertFalse(setA.contains(2));
+
+        assertEquals(2, result.length());
+
     }
  
     /**
@@ -748,7 +779,12 @@ public class IntegerSetTest {
         boolean isDisjointWithSelf = set1.isDisjoint(set1);             
 
         assertTrue(isDisjointWithEmpty);                               
-        assertFalse(isDisjointWithSelf);                               
+        assertFalse(isDisjointWithSelf); 
+        
+        assertNotSame(set1, isDisjointWithEmpty);
+        assertNotSame(set1, isDisjointWithSelf);
+        assertNotSame(emptySet, isDisjointWithEmpty);
+        assertNotSame(emptySet, isDisjointWithSelf);
     }
  
     // ===== symmetricDiff() =====
