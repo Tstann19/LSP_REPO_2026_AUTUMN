@@ -193,9 +193,12 @@ public class IntegerSetTest {
      */
     @Test
     public void testContainsEmptySetContainsNothing() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set = new IntegerSet();                               // Initialize a new IntegerSet object
+  
+        boolean contains = set.contains(5);                       // Check if the empty set contains an arbitrary integer
+
+        assertFalse(contains);                                          // Assert that the empty set does not contain the arbitrary integer
     }
  
     // ===== largest() =====
@@ -206,10 +209,16 @@ public class IntegerSetTest {
      */
     @Test
     public void testLargestNegativeAndPositiveValues() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
-    }
+
+        IntegerSet set = new IntegerSet();          // Initialize a new IntegerSet set
+        set.add(-10);
+        set.add(0);
+        set.add(15);
+
+        int largest = set.largest();                // Call the largest() method to get the maximum value in the set
+
+        assertEquals(15, largest);                  // Assert that the largest value is 15
+    }   
  
     /**
      * Use assertThrows() to verify IllegalStateException for an empty set.
@@ -217,9 +226,12 @@ public class IntegerSetTest {
      */
     @Test
     public void testLargestEmptySetThrowsException() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+   
+        IntegerSet set = new IntegerSet();          // Initialize a new IntegerSet object
+
+        assertThrows(IllegalStateException.class, () -> {
+            set.largest();                // Call the largest() method on an empty set
+        });
     }
  
     // ===== smallest() =====
@@ -230,9 +242,15 @@ public class IntegerSetTest {
      */
     @Test
     public void testSmallestNegativeAndPositiveValues() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set = new IntegerSet();            // Initialize a new IntegerSet set
+        set.add(-10);
+        set.add(0);
+        set.add(15);
+
+        int smallest = set.smallest();                // Call the smallest() method to get the minimum value in the set
+
+        assertEquals(-10, smallest);                  // Assert that the smallest value is -10
     }
  
     /**
@@ -241,9 +259,13 @@ public class IntegerSetTest {
      */
     @Test
     public void testSmallestEmptySetThrowsException() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set = new IntegerSet();          // Initialize a new IntegerSet object
+
+        assertThrows(IllegalStateException.class, () -> {
+            set.smallest();                         // Call the smallest() method on an empty set
+        });
+
     }
  
     // ===== add() =====
@@ -254,9 +276,16 @@ public class IntegerSetTest {
      */
     @Test
     public void testAddIgnoresDuplicates() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set = new IntegerSet();          // Initialize a new IntegerSet set
+        set.add(5);
+        set.add(5);
+        set.add(5);
+        set.add(5);
+
+        int length = set.length();                  // Call the length() method to get the number of distinct elements in the set
+
+        assertEquals(1, length);                    // Assert that the length is 1, since only one copy of the integer should exist
     }
  
     /**
@@ -265,9 +294,14 @@ public class IntegerSetTest {
      */
     @Test
     public void testAddHandlesIntegerBoundaries() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set = new IntegerSet();          // Initialize a new IntegerSet object
+
+        set.add(Integer.MIN_VALUE);                 // Add Integer.MIN_VALUE to the set
+        set.add(Integer.MAX_VALUE);                 // Add Integer.MAX_VALUE to the set
+        set.add(0);                           // Add zero to the set
+  
+        assertEquals(3, set.length());             // Assert that the length is 3
     }
  
     // ===== remove() =====
@@ -278,9 +312,17 @@ public class IntegerSetTest {
      */
     @Test
     public void testRemoveRemovesExistingElement() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+  
+        IntegerSet set = new IntegerSet();               // Initialize a new IntegerSet set
+        set.add(5);
+        set.add(10);
+        set.add(15);    
+
+        set.remove(10);                             // Remove the element 10 from the set
+
+        assertFalse(set.contains(10));             // Assert that the set no longer contains the removed element
+        assertTrue(set.contains(5));               // Assert that the set still contains the other elements
+        assertTrue(set.contains(15));              // Assert that the set still contains the other elements
     }
  
     /**
@@ -289,9 +331,17 @@ public class IntegerSetTest {
      */
     @Test
     public void testRemoveIgnoresAbsentElement() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set = new IntegerSet();          // Initialize a new IntegerSet set
+        set.add(5);
+        set.add(10);
+        set.add(15);
+
+        set.remove(20);                             // Remove an absent element from the set
+
+        assertTrue(set.contains(5));               // Assert that the set still contains the other elements
+        assertTrue(set.contains(10));              
+        assertTrue(set.contains(15));              
     }
  
     // ===== union() =====
@@ -302,9 +352,24 @@ public class IntegerSetTest {
      */
     @Test
     public void testUnionOverlappingSets() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();
+        set1.add(5);
+        set1.add(10);
+        set1.add(15);
+
+        IntegerSet set2 = new IntegerSet();
+        set2.add(10);
+        set2.add(15);
+        set2.add(20);
+
+        IntegerSet result = set1.union(set2);             // Call the union() method to get the union of set1 and set2
+
+        assertTrue(result.contains(5));            // Assert that the result contains all distinct elements from both sets
+        assertTrue(result.contains(10));
+        assertTrue(result.contains(15));
+        assertTrue(result.contains(20));
+        assertEquals(4, result.length());          // Assert that the length of the result is 4
     }
  
     /**
@@ -313,9 +378,20 @@ public class IntegerSetTest {
      */
     @Test
     public void testUnionEmptyAndSameOperand() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();
+        set1.add(1);
+
+        IntegerSet set2 = new IntegerSet(); 
+
+        IntegerSet result1 = set1.union(set2);       // Union with an empty set
+        IntegerSet result2 = set1.union(set1);       // Union with the same object
+
+        assertTrue(result1.contains(1));      // Assert that the result of union with an empty set contains the original element
+        assertEquals(1, result1.length());          // Assert that the length of the result is 1
+
+        assertTrue(result2.contains(1));      // Assert that the result of union with the same object contains the original element
+        assertEquals(1, result2.length());          // Assert that the length of the result is 1
     }
  
     /**
@@ -324,9 +400,19 @@ public class IntegerSetTest {
      */
     @Test
     public void testUnionDoesNotMutateInputs() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();
+        set1.add(1);
+        IntegerSet set2 = new IntegerSet();
+        set2.add(2);
+
+        IntegerSet result = set1.union(set2); // Perform union operation
+        result.add(3); // Modify the result set
+
+        assertTrue(set1.contains(1)); // Assert that set1 is still unchanged
+        assertTrue(set2.contains(2)); // Assert that set2 is still unchanged
+        assertFalse(set1.contains(3)); // Assert that set1 does not contain the added element
+        assertFalse(set2.contains(3)); // Assert that set2 does not contain the added element
     }
  
     // ===== intersect() =====
@@ -337,9 +423,21 @@ public class IntegerSetTest {
      */
     @Test
     public void testIntersectOverlappingSets() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();
+        set1.add(1);
+        set1.add(2);
+
+        IntegerSet set2 = new IntegerSet();
+        set2.add(2);
+        set2.add(3);
+
+        IntegerSet result = set1.intersect(set2);           // Perform intersection operation
+
+        assertTrue(result.contains(2));              // Assert that the result contains the shared element
+        assertFalse(result.contains(1));             // Assert that the result does not contain non-shared elements
+        assertFalse(result.contains(3));             // Assert that the result does not contain non-shared elements
+        assertEquals(1, result.length());                   // Assert that the length of the result is 1
     }
  
     /**
@@ -348,9 +446,19 @@ public class IntegerSetTest {
      */
     @Test
     public void testIntersectDisjointAndSameOperand() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();
+        set1.add(1);
+
+        IntegerSet set2 = new IntegerSet();
+        set2.add(2);
+  
+        IntegerSet disjointResult = set1.intersect(set2);       // Perform intersection on disjoint sets
+        IntegerSet selfResult = set1.intersect(set1);           // Perform intersection on the same
+
+        assertTrue(disjointResult.isEmpty());                   // Assert that the intersection is empty
+        assertEquals(1, selfResult.length());                   // Assert that the intersection is unchanged and has length 1
+        assertTrue(selfResult.contains(1));               // Assert that the intersection contains the original element
     }
  
     /**
@@ -359,9 +467,20 @@ public class IntegerSetTest {
      */
     @Test
     public void testIntersectIndependentResult() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();
+        set1.add(1);
+
+        IntegerSet set2 = new IntegerSet();
+        set2.add(1);
+
+        IntegerSet result = set1.intersect(set2);                     // Perform intersection operation
+        result.add(2);                                          // Modify the result set
+
+        assertTrue(set1.contains(1));                          // Assert that set1 is still unchanged
+        assertTrue(set2.contains(1));                          // Assert that set2 is still unchanged
+        assertFalse(set1.contains(2));                         // Assert that set1 does not contain the added element
+        assertFalse(set2.contains(2));                         // Assert that set2 does not contain the added element
     }
  
     // ===== diff() =====
@@ -372,9 +491,20 @@ public class IntegerSetTest {
      */
     @Test
     public void testDiffDirectionMatters() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet setA = new IntegerSet();
+        setA.add(1);
+        setA.add(2);
+
+        IntegerSet setB = new IntegerSet();
+        setB.add(2);
+
+        IntegerSet resultAminusB = setA.diff(setB);
+        IntegerSet resultBminusA = setB.diff(setA);
+
+        assertTrue(resultAminusB.contains(1)); // A - B should contain 1
+        assertFalse(resultAminusB.contains(2)); // A - B should not contain 2
+        assertTrue(resultBminusA.isEmpty()); // B - A should be empty
     }
  
     /**
@@ -383,9 +513,17 @@ public class IntegerSetTest {
      */
     @Test
     public void testDiffEmptyAndSameOperand() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();
+        set1.add(1);
+        IntegerSet set2 = new IntegerSet();                     // Empty set    
+
+        IntegerSet result1 = set1.diff(set2);                   // Difference with an empty set
+        IntegerSet result2 = set1.diff(set1);                   // Difference with itself
+
+        assertTrue(result1.contains(1));                 // Assert that the result of diff contains the original element
+        assertEquals(1, result1.length());                      // Assert that the length of the result is 1
+        assertTrue(result2.isEmpty());                          // Assert that the result of difference with itself is empty
     }
  
     /**
@@ -394,9 +532,22 @@ public class IntegerSetTest {
      */
     @Test
     public void testDiffIndependentResult() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+  
+        IntegerSet set1 = new IntegerSet();
+        set1.add(1);
+        set1.add(2);
+        IntegerSet set2 = new IntegerSet();
+        set2.add(2);
+
+        IntegerSet result = set1.diff(set2);
+        result.add(3);                           // Modify the result set
+
+        assertTrue(set1.contains(1));           // Assert that set1 is still unchanged
+        assertTrue(set1.contains(2));           // Assert that set1 is still unchanged
+        assertTrue(set2.contains(2));           // Assert that set2 is still unchanged
+        assertFalse(set1.contains(3));          // Assert that set1 does not contain the added element
+        assertFalse(set2.contains(3));          // Assert that set2 does not contain the added element
+
     }
  
     // ===== complement() =====
@@ -407,9 +558,19 @@ public class IntegerSetTest {
      */
     @Test
     public void testComplementReverseDifference() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet setA = new IntegerSet();
+        setA.add(1);
+        IntegerSet setB = new IntegerSet();
+        setB.add(1);
+        setB.add(2);
+        setB.add(3);
+
+        IntegerSet result = setA.complement(setB);           // Call the complement() method to get the elements in B but not in A
+
+        assertTrue(result.contains(2));               // Assert that the result contains 2
+        assertTrue(result.contains(3));               // Assert that the result contains 3
+        assertFalse(result.contains(1));              // Assert that the result does not contain 1
     }
  
     /**
@@ -418,9 +579,15 @@ public class IntegerSetTest {
      */
     @Test
     public void testComplementEmptyOperands() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();                 // Empty receiver
+        IntegerSet set2 = new IntegerSet();                 // Empty argument
+  
+        IntegerSet result1 = set1.complement(set2);         // Complement with empty receiver
+        IntegerSet result2 = set2.complement(set1);         // Complement with empty argument
+
+        assertTrue(result1.isEmpty());                      // Assert that the result is empty
+        assertTrue(result2.isEmpty());                      // Assert that the result is empty
     }
  
     /**
@@ -429,9 +596,20 @@ public class IntegerSetTest {
      */
     @Test
     public void testComplementIndependentResult() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();
+        set1.add(1);
+
+        IntegerSet set2 = new IntegerSet();
+        set2.add(1);
+
+        IntegerSet result = set1.complement(set2);
+        result.add(2);                                      // Modify the result set
+
+        assertTrue(set1.contains(1));                      // Assert that set1 is still unchanged
+        assertTrue(set2.contains(1));                      // Assert that set2 is still unchanged
+        assertFalse(set1.contains(2));                     // Assert that set1 does not contain the added element
+        assertFalse(set2.contains(2));                     // Assert that set2 does not contain the added element   
     }
  
     // ===== isSubsetOf() =====
@@ -442,9 +620,19 @@ public class IntegerSetTest {
      */
     @Test
     public void testIsSubsetOfProperSubset() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();
+        set1.add(1);
+        set1.add(2);
+
+        IntegerSet set2 = new IntegerSet();
+        set2.add(1);
+        set2.add(2);
+        set2.add(3);
+
+        boolean isSubset = set1.isSubsetOf(set2);           // Check if set1 is a subset of set2
+
+        assertTrue(isSubset);                               // Assert that the result is true
     }
  
     /**
@@ -453,9 +641,18 @@ public class IntegerSetTest {
      */
     @Test
     public void testIsSubsetOfNotSubset() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();
+        set1.add(1);
+        set1.add(2);
+
+        IntegerSet set2 = new IntegerSet();
+        set2.add(1);
+        set2.add(3);
+
+        boolean isSubset = set1.isSubsetOf(set2);       // Check if set1 is a subset of set2
+  
+        assertFalse(isSubset);                          // Assert that the result is false
     }
  
     /**
@@ -464,9 +661,20 @@ public class IntegerSetTest {
      */
     @Test
     public void testIsSubsetOfEqualSets() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();
+        set1.add(1);
+        set1.add(2);
+
+        IntegerSet set2 = new IntegerSet();
+        set2.add(1);
+        set2.add(2);
+
+        boolean isSubset = set1.isSubsetOf(set2); 
+        boolean areEqual = set1.equals(set2);              // Check if set1 is a subset of set2
+
+        assertTrue(areEqual);                               // Assert that set1 and set2 are equal
+        assertTrue(isSubset);                                   // Assert that the result is true
     }
  
     /**
@@ -475,9 +683,18 @@ public class IntegerSetTest {
      */
     @Test
     public void testIsSubsetOfEmptyCases() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet emptySet = new IntegerSet();                     // Create an empty set
+
+        IntegerSet nonEmptySet = new IntegerSet();                  // Create a non-empty set
+        nonEmptySet.add(1); 
+        nonEmptySet.add(2);  
+  
+        boolean isEmptySubsetOfNonEmpty = emptySet.isSubsetOf(nonEmptySet); 
+        boolean isNonEmptySubsetOfEmpty = nonEmptySet.isSubsetOf(emptySet); 
+
+        assertTrue(isEmptySubsetOfNonEmpty);                        // Assert that the empty set is a subset of the non-empty set
+        assertFalse(isNonEmptySubsetOfEmpty);                       // Assert that the non-empty set is not a subset of the empty set
     }
  
     // ===== isDisjoint() =====
@@ -488,9 +705,17 @@ public class IntegerSetTest {
      */
     @Test
     public void testIsDisjointNoOverlap() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();
+        set1.add(1);
+
+        IntegerSet set2 = new IntegerSet();
+        set2.add(2);
+
+        boolean isDisjoint = set1.isDisjoint(set2);             // Check if set1 and set2 are disjoint
+
+        assertTrue(isDisjoint);                                 // Assert that the result is true
+
     }
  
     /**
@@ -499,9 +724,16 @@ public class IntegerSetTest {
      */
     @Test
     public void testIsDisjointOverlap() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();
+        set1.add(1);
+
+        IntegerSet set2 = new IntegerSet();
+        set2.add(1);
+
+        boolean isDisjoint = set1.isDisjoint(set2);             // Check if set1 and set2 are disjoint
+
+        assertFalse(isDisjoint);                                // Assert that the result is false
     }
  
     /**
@@ -510,9 +742,17 @@ public class IntegerSetTest {
      */
     @Test
     public void testIsDisjointEmptyAndSameOperand() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet(); 
+        set1.add(1);
+
+        IntegerSet emptySet = new IntegerSet();                         
+
+        boolean isDisjointWithEmpty = set1.isDisjoint(emptySet);        // Check if set1 and emptySet are disjoint
+        boolean isDisjointWithSelf = set1.isDisjoint(set1);             // Check if set1 is disjoint with itself
+
+        assertTrue(isDisjointWithEmpty);                               // Assert that the result is true
+        assertFalse(isDisjointWithSelf);                               // Assert that the result is false
     }
  
     // ===== symmetricDiff() =====
@@ -523,9 +763,21 @@ public class IntegerSetTest {
      */
     @Test
     public void testSymmetricDiffPartiallyOverlappingSets() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();
+        set1.add(1);
+        set1.add(2);    
+
+        IntegerSet set2 = new IntegerSet();
+        set2.add(2);
+        set2.add(3);
+
+        IntegerSet result = set1.symmetricDiff(set2);           // Perform symmetric difference operation
+
+        assertTrue(result.contains(1));                   // Assert that the result contains 1
+        assertTrue(result.contains(3));                   // Assert that the result contains 3
+        assertFalse(result.contains(2));                  // Assert that the result does not contain 2
+        assertEquals(2, result.length());                       // Assert that the length of the result is 2
     }
  
     /**
@@ -534,9 +786,15 @@ public class IntegerSetTest {
      */
     @Test
     public void testSymmetricDiffIdenticalSets() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();
+        set1.add(1);
+        IntegerSet set2 = new IntegerSet();
+        set2.add(1);
+
+        IntegerSet result = set1.symmetricDiff(set2);           // Perform symmetric difference operation
+
+        assertTrue(result.isEmpty());                           // Assert that the result is empty
     }
  
     /**
@@ -545,9 +803,22 @@ public class IntegerSetTest {
      */
     @Test
     public void testSymmetricDiffEmptyAndDisjointSets() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();
+        set1.add(1);
+
+        IntegerSet set2 = new IntegerSet();
+        set2.add(2);    
+    
+        IntegerSet result1 = set1.symmetricDiff(new IntegerSet());  // Symmetric difference with an empty set
+        IntegerSet result2 = set1.symmetricDiff(set2);              // Symmetric difference with a disjoint set
+
+        assertTrue(result1.contains(1));                     // Assert that the result contains the original element
+        assertEquals(1, result1.length());                          // Assert that the length of the result is 1
+
+        assertTrue(result2.contains(1));                     // Assert that the result contains the original element
+        assertTrue(result2.contains(2));                     // Assert that the result contains the other element
+        assertEquals(2, result2.length());                          // Assert that the length of the result is 2
     }
  
     /**
@@ -556,9 +827,19 @@ public class IntegerSetTest {
      */
     @Test
     public void testSymmetricDiffIndependentResult() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set1 = new IntegerSet();
+        set1.add(1);    
+        IntegerSet set2 = new IntegerSet();
+        set2.add(2);
+
+        IntegerSet result = set1.symmetricDiff(set2);                 // Perform symmetric difference operation
+        result.add(3);                                          // Modify the result set
+
+        assertTrue(set1.contains(1));                          // Assert that set1 is still unchanged
+        assertTrue(set2.contains(2));                          // Assert that set2 is still unchanged
+        assertFalse(set1.contains(3));                         // Assert that set1 does not contain the added element
+        assertFalse(set2.contains(3));                         // Assert that set2 does not contain the added element
     }
  
     // ===== isEmpty() =====
@@ -569,9 +850,12 @@ public class IntegerSetTest {
      */
     @Test
     public void testIsEmptyNewSet() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set = new IntegerSet();
+
+        boolean isEmptySet = set.isEmpty();
+
+        assertTrue(isEmptySet);             // Assert that the newly constructed set is empty
     }
  
     /**
@@ -580,9 +864,13 @@ public class IntegerSetTest {
      */
     @Test
     public void testIsEmptyPopulatedSet() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set = new IntegerSet();
+        set.add(1);
+
+        boolean isEmptySet = set.isEmpty(); 
+
+        assertFalse(isEmptySet);            // Assert that the set with an element is not empty
     }
  
     /**
@@ -591,9 +879,14 @@ public class IntegerSetTest {
      */
     @Test
     public void testIsEmptyAfterClear() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+    
+        IntegerSet set = new IntegerSet();
+        set.add(1);
+        set.add(3);
+     
+        set.clear();                    // Clear the set to remove all elements
+
+        assertTrue(set.isEmpty());      // Assert that the cleared set is empty
     }
  
     // ===== toString() =====
@@ -604,9 +897,15 @@ public class IntegerSetTest {
      */
     @Test
     public void testToStringAscendingOrder() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set = new IntegerSet();
+        set.add(3);
+        set.add(1);
+        set.add(2);
+
+        String result = set.toString();             // Call the toString() method to get the string representation of the set
+
+        assertEquals("[1, 2, 3]", result);          // Assert that the string representation of the set is in ascending order
     }
  
     /**
@@ -615,9 +914,12 @@ public class IntegerSetTest {
      */
     @Test
     public void testToStringEmptyFormatting() {
-        // TODO: Arrange - create the required IntegerSet objects.
-        // TODO: Act - invoke the operation being tested.
-        // TODO: Assert - verify the expected behavior with JUnit assertions.
+
+        IntegerSet set = new IntegerSet(); 
+
+        String result = set.toString();             // Call the toString() method to get the string representation of the empty set
+
+        assertEquals("[]", result);                 // Assert that the string representation of the empty set is "[]"
     }
  
     /**
@@ -627,8 +929,14 @@ public class IntegerSetTest {
     @Test
     public void testToStringExactSpacingAndDuplicates() {
         // TODO: Arrange - create the required IntegerSet objects.
+        IntegerSet set = new IntegerSet();
+        set.add(0); 
         // TODO: Act - invoke the operation being tested.
+        boolean containsZero = set.contains(0); // Check if the set contains 0
+        String result = set.toString(); // Get the string representation of the set
         // TODO: Assert - verify the expected behavior with JUnit assertions.
+        
+        
     }
  
 }
