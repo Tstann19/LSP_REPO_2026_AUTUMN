@@ -4,35 +4,44 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
  
 public class PaymentProcessorTest {
+
     private PaymentProcessor processor;
+
     @BeforeEach
     void setUp() {
         processor = new PaymentProcessor();
     }
+
     /**
      * Verifies that a Credit Card payment of $100.0
      * returns the expected payment message.
      */
     @Test
     void testCreditCardPayment() {
-        // TODO: Implement test
+        processor.setPaymentType("CREDIT");
+        assertEquals("Credit Card payment: $100.0", processor.processPayment(100.0));
     }
+
     /**
      * Verifies that a PayPal payment of $50.5
      * returns the expected payment message.
      */
     @Test
     void testPayPalPayment() {
-        // TODO: Implement test
+        processor.setPaymentType("PAYPAL");
+        assertEquals("PayPal payment: $50.5", processor.processPayment(50.5));
     }
+
     /**
      * Verifies that a Bank Transfer payment of $250.0
      * returns the expected payment message.
      */
     @Test
     void testBankTransferPayment() {
-        // TODO: Implement test
+        processor.setPaymentType("BANK");
+        assertEquals("Bank Transfer payment: $250.0", processor.processPayment(250.0));
     }
+
     /**
      * Verifies that the same PaymentProcessor instance
      * can switch from Credit Card to PayPal and then
@@ -42,10 +51,16 @@ public class PaymentProcessorTest {
      */
     @Test
     void testSwitchingPaymentTypes() {
-        // TODO: Implement test
+        processor.setPaymentType("CREDIT");
+        assertEquals("Credit Card payment: $100.0", processor.processPayment(100.0));
+
+        processor.setPaymentType("PAYPAL");
+        assertEquals("PayPal payment: $100.0", processor.processPayment(100.0));
+
+        processor.setPaymentType("BANK");
+        assertEquals("Bank Transfer payment: $100.0", processor.processPayment(100.0));
     }
- 
-PaymentProcessorTest.java (continued)
+
     /**
      * Verifies that a previously selected payment type
      * can be selected again. Using the same instance,
@@ -55,8 +70,17 @@ PaymentProcessorTest.java (continued)
      */
     @Test
     void testSwitchBackToOriginalPaymentType() {
-        // TODO: Implement test
+
+        processor.setPaymentType("CREDIT");
+        assertEquals("Credit Card payment: $200.0", processor.processPayment(200.0));
+
+        processor.setPaymentType("PAYPAL");
+        assertEquals("PayPal payment: $200.0", processor.processPayment(200.0));
+
+        processor.setPaymentType("CREDIT");
+        assertEquals("Credit Card payment: $200.0", processor.processPayment(200.0));
     }
+
     /**
      * Verifies that the original behavior is preserved
      * for zero and negative payment amounts.
@@ -65,8 +89,13 @@ PaymentProcessorTest.java (continued)
      */
     @Test
     void testZeroAndNegativeAmounts() {
-        // TODO: Implement test
+        processor.setPaymentType("CREDIT");
+        assertEquals("Credit Card payment: $0.0", processor.processPayment(0.0));
+
+        processor.setPaymentType("PAYPAL");
+        assertEquals("PayPal payment: $-10.0", processor.processPayment(-10.0));
     }
+
     /**
      * Verifies that payment type names are case-insensitive.
      * Select "credit" and process a $100.0 payment.
@@ -74,8 +103,10 @@ PaymentProcessorTest.java (continued)
      */
     @Test
     void testCaseInsensitivePaymentType() {
-        // TODO: Implement test
+        processor.setPaymentType("credit");
+        assertEquals("Credit Card payment: $100.0", processor.processPayment(100.0));
     }
+
     /**
      * Verifies that selecting an unsupported payment
      * type throws IllegalArgumentException with the
@@ -83,15 +114,22 @@ PaymentProcessorTest.java (continued)
      */
     @Test
     void testUnsupportedPaymentType() {
-        // TODO: Implement test
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+            processor.setPaymentType("BITCOIN");
+        });
+        assertEquals("Unsupported payment type", exception.getMessage());
     }
+    
     /**
      * Verifies that attempting to process a payment
      * before selecting a payment type throws IllegalStateException.
      */
     @Test
     void testPaymentWithoutSelectingType() {
-        // TODO: Implement test
+        Exception exception = assertThrows(IllegalStateException.class, () -> {
+            processor.processPayment(100.0);
+        });
+        assertEquals("No payment type selected", exception.getMessage());
     }
 }
 
