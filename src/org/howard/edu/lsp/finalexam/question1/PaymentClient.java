@@ -1,5 +1,8 @@
 package org.howard.edu.lsp.finalexam.question1;
  
+/**
+ * A client class that demonstrates the use of different payment strategies.
+ */
 public class PaymentClient {
     public static void main(String[] args) {
 
