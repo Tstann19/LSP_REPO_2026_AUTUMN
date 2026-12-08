@@ -1,21 +1,33 @@
 package org.howard.edu.lsp.finalexam.question2;
 
+import java.util.HashMap;
+import java.util.Map;
 
 public class DocumentGenerator {
-    private DocumentRegistry registry = new DocumentRegistry();
-    public String generate(String type) {
-        String result;
-        if (type.equalsIgnoreCase("PDF")) {
-            result = "Generating PDF document";
-        } else if (type.equalsIgnoreCase("WORD")) {
-            result = "Generating Word document";
-        } else if (type.equalsIgnoreCase("TEXT")) {
-            result = "Generating Text document";
-        } else {
-            throw new IllegalArgumentException("Unsupported document type");
-        }
-        registry.recordDocument();
-        return result;
+
+    // Shared by all generators, so adding a type doesn't touch any creator class
+    private static final Map<String, DocumentCreator> CREATORS = new HashMap<>();
+    static {
+        CREATORS.put("PDF",  new PdfDocumentCreator());
+        CREATORS.put("WORD", new WordDocumentCreator());
+        CREATORS.put("TEXT", new TextDocumentCreator());
     }
-    public int getDocumentCount() { return registry.getDocumentCount(); }
+
+    private final DocumentRegistry registry = DocumentRegistry.getInstance();
+
+    public String generate(String type) {
+        DocumentCreator creator = CREATORS.get(type.toUpperCase());
+        if (creator == null) {
+            throw new IllegalArgumentException("Unsupported document type: " + type);
+        }
+        Document doc = creator.createDocument();
+        String message = doc.generate();   // if this throws, no increment
+        registry.increment();              // once per successful generation
+        return message;
+    }
+
+    public int getDocumentCount() {
+        return registry.getCount();
+    }
 }
+
