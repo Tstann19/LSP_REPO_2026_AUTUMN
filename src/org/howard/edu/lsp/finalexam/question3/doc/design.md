@@ -85,3 +85,41 @@ Collaborators:
   - Reservation
 
 __________
+
+Class: ReservationProcessor
+Responsibilities:
+  - Store requester, facility, and hours data
+  - Determine hourly rate from facility type
+  - Apply requester discount
+  - Print the confirmation
+  - Write the record to file
+  - Send the notification
+Collaborators:
+  - None (everything is hard-coded)
+
+_____
+
+Class: ConsoleNotifier / EmailNotifier (implement Notifier)
+Responsibilities:
+  - Deliver the confirmation message through their own channel
+Collaborators:
+  - Reservation
+  - Requester
+
+____
+
+Class: ReservationRepository (interface)
+Responsibilities:
+  - Declare save(reservation) so storage details are hidden
+Collaborators:
+  - ReservationService
+  - Reservation
+
+____
+
+Class: FileReservationRepository (implements ReservationRepository)
+Responsibilities:
+  - Append reservation records to reservations.txt
+  - Report write failures to the caller instead of swallowing them
+Collaborators:
+  - Reservation
