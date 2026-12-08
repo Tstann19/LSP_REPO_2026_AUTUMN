@@ -1,5 +1,8 @@
 package org.howard.edu.lsp.finalexam.question2;
 
+/**
+ * A client class to demonstrate the DocumentGenerator functionality.
+ */
 public class DocumentGeneratorClient {
     public static void main(String[] args) {
 

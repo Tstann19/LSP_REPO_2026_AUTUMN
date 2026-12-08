@@ -2,6 +2,9 @@ package org.howard.edu.lsp.finalexam.question2;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
  
+/**
+ * Unit tests for the DocumentGenerator class.
+ */
 public class DocumentGeneratorTest {
 
     /** Verifies generating PDF produces the expected message. */

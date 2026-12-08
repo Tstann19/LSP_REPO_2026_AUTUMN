@@ -3,6 +3,9 @@ package org.howard.edu.lsp.finalexam.question2;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * A class that generates documents of various types and keeps track of the count.
+ */
 public class DocumentGenerator {
 
     // Shared by all generators, so adding a type doesn't touch any creator class

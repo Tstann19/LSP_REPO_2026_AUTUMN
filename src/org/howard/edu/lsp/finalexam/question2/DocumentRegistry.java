@@ -2,6 +2,9 @@ package org.howard.edu.lsp.finalexam.question2;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
+/**
+ * A singleton class that keeps track of the number of documents generated.
+ */
 public class DocumentRegistry {
     private final AtomicInteger count = new AtomicInteger();
 
