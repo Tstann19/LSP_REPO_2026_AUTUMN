@@ -29,5 +29,9 @@ public class DocumentGenerator {
     public int getDocumentCount() {
         return registry.getCount();
     }
+
+    public DocumentRegistry getRegistry() {
+        return registry;
+    }
 }
 

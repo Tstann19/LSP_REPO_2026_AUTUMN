@@ -3,39 +3,60 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
  
 public class DocumentGeneratorTest {
+
     /** Verifies generating PDF produces the expected message. */
     @Test void testPDFGeneration() {
-        // TODO
-        String result = null;
+        DocumentGenerator generator = new DocumentGenerator();
+
+        String result = generator.generate("PDF");
         assertEquals("Generating PDF document", result);
     }
+    
     /** Verifies generating Word produces the expected message. */
     @Test void testWordGeneration() {
-        // TODO
-        String result = null;
+        DocumentGenerator generator = new DocumentGenerator();
+
+        String result = generator.generate("WORD");
         assertEquals("Generating Word document", result);
     }
+
     /** Verifies generating Text produces the expected message. */
     @Test void testTextGeneration() {
-        // TODO
-        String result = null;
+        DocumentGenerator generator = new DocumentGenerator();
+
+        String result = generator.generate("TEXT");
         assertEquals("Generating Text document", result);
     }
+
     /** Verifies repeated requests for the registry return the same object. */
     @Test void testSharedRegistryIdentity() {
-        // TODO
-        DocumentRegistry registry1 = null;
-        DocumentRegistry registry2 = null;
+        DocumentGenerator generator = new DocumentGenerator();
+
+        DocumentRegistry registry1 = generator.getRegistry();
+        DocumentRegistry registry2 = generator.getRegistry();
+
         assertNotNull(registry1);
+        assertNotNull(registry2);
         assertSame(registry1, registry2);
     }
+
     /** Verifies three documents through different generators increment
      * the shared count by exactly three. Do not assume initial count zero. */
     @Test void testApplicationWideDocumentCount() {
-        // TODO
-        int initialCount = 0;
-        int finalCount = 0;
-        assertEquals(3, finalCount - initialCount);
+        DocumentGenerator generator1 = new DocumentGenerator();
+        DocumentGenerator generator2 = new DocumentGenerator();
+        DocumentGenerator generator3 = new DocumentGenerator();
+
+        int initialCount = generator1.getDocumentCount();
+
+        generator1.generate("PDF");
+        generator2.generate("WORD");
+        generator3.generate("TEXT");
+
+        assertEquals(initialCount + 3, generator1.getDocumentCount());
+        assertEquals(initialCount + 3, generator2.getDocumentCount());
+        assertEquals(initialCount + 3, generator3.getDocumentCount());
+        assertEquals(generator2.getDocumentCount(), generator1.getDocumentCount());
     }
 }
 
